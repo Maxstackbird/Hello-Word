@@ -184,7 +184,7 @@ function update(dt){
   if(S.next<S.ids.length&&now>=S.spawnAt&&waiting().length+S.npcs.filter(n=>n.st==='in').length<3)spawn();
   if(S.next<S.ids.length&&!S.npcs.some(n=>n.st!=='out'))S.spawnAt=Math.min(S.spawnAt,now+1500);
   if(!S.dlg){
-    let vx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),vy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
+    let vx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),vy=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
     if(vx||vy){p.path=[];p.tg=null;const l=Math.hypot(vx,vy),sp=240*dt;p.d=Math.atan2(vy,vx);p.ph+=dt*12;
       const nx=p.x+vx/l*sp,ny=p.y+vy/l*sp;if(!hit(nx,p.y,12))p.x=nx;if(!hit(p.x,ny,12))p.y=ny}
     else if(p.path.length){const t=p.path[0],dx=t.x-p.x,dy=t.y-p.y,dd=Math.hypot(dx,dy),sp=240*dt;p.d=Math.atan2(dy,dx);p.ph+=dt*12;
@@ -249,12 +249,12 @@ function bubble(n,near,now){
   ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fillStyle=PCOL[q.p];ctx.fill();
   ctx.fillStyle='#fff';ctx.font='800 14px Manrope,sans-serif';ctx.textAlign='center';ctx.fillText(n.st==='talk'?'…':'!',x,y+5);
   if(fr<.25&&n.st==='wait'&&Math.floor(now/250)%2){ctx.beginPath();ctx.arc(x,y,19,0,7);ctx.strokeStyle='#ff5c7a';ctx.lineWidth=2;ctx.stroke()}
-  if(near){const tx='E · helpen';ctx.font='800 12px Manrope,sans-serif';const w=ctx.measureText(tx).width+16;rr(x-w/2,y-42,w,22,8,'#131353');ctx.fillStyle='#fff';ctx.fillText(tx,x,y-27)}
+  if(near){const tx='Spatie · helpen';ctx.font='800 12px Manrope,sans-serif';const w=ctx.measureText(tx).width+16;rr(x-w/2,y-42,w,22,8,'#131353');ctx.fillStyle='#fff';ctx.fillText(tx,x,y-27)}
 }
 function draw(){
   const now=Date.now(),t=performance.now();
   ctx.setTransform(scale,0,0,scale,0,0);world(t);
-  const p=S.p;p.mv=(p.path.length||['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].some(k=>keys[k]))&&!S.dlg;
+  const p=S.p;p.mv=(p.path.length||['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys[k]))&&!S.dlg;
   const near=!S.dlg&&waiting().filter(n=>n.st==='wait').sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
   const nearOk=near&&Math.hypot(near.x-p.x,near.y-p.y)<60;
   const all=[...S.npcs.map(n=>({y:n.y,f:()=>person(n,SHIRT[n.look[2]],SKIN[n.look[0]],HAIR[n.look[1]])})),{y:p.y,f:()=>person(p,'#2f64d8','#e8b892','#1b1b1b',1)}].sort((a,b)=>a.y-b.y);
@@ -308,7 +308,7 @@ function render(){
       <h1>Kun jij de servicedesk aan?</h1>
       <p class="lead">Jij bent de IT'er op de vloer. Collega's lopen binnen met een probleem en wachten op je. Loop naar ze toe en kies de beste aanpak voordat hun geduld op is.</p>
       <ul class="rules">
-        <li><b>1</b><span>Loop met de <strong>pijltjestoetsen of WASD</strong> en praat met <strong>E</strong>. Op je telefoon tik je op een collega.</span></li>
+        <li><b>1</b><span>Loop met de <strong>pijltjestoetsen</strong> en praat met de <strong>spatiebalk</strong>. Op je telefoon tik je op een collega.</span></li>
         <li><b>2</b><span>De kleur van het uitroepteken is de prioriteit. Rood is kritiek: die collega wacht het kortst. Kies dus slim wie je eerst helpt.</span></li>
         <li><b>3</b><span>Je hebt <strong>5 levens</strong>. Een fout antwoord of een collega die te lang wacht kost er één.</span></li>
         <li><b>4</b><span>15 collega's, in drie rondes die steeds drukker worden. Geslaagd met <strong>11 of meer goed</strong>.</span></li>
@@ -339,7 +339,7 @@ function render(){
       try{await navigator.clipboard.writeText(t.value);m.textContent='Gekopieerd.'}catch(e){t.focus();t.select();m.textContent='Selecteer de tekst en kopieer met Ctrl+C of Cmd+C.'}};
     return;
   }
-  app.innerHTML=`<div class="bar2" id="info"></div><canvas id="cv" width="960" height="600" tabindex="0" aria-label="Kantoorvloer. Loop met de pijltjestoetsen en praat met E."></canvas><p class="help">Pijltjes of WASD om te lopen, E om te helpen. Of klik of tik waar je heen wilt, en op een collega om naar die persoon toe te lopen.</p>`;
+  app.innerHTML=`<div class="bar2" id="info"></div><canvas id="cv" width="960" height="600" tabindex="0" aria-label="Kantoorvloer. Loop met de pijltjestoetsen en praat met de spatiebalk."></canvas><p class="help">Pijltjestoetsen om te lopen, spatiebalk om te helpen. Of klik of tik waar je heen wilt, en op een collega om naar die persoon toe te lopen.</p>`;
   cv=document.getElementById('cv');ctx=cv.getContext('2d');size();cv.focus();
   cv.onpointerdown=e=>{if(S.dlg)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
     const R=r.width<600?75:40,n=waiting().filter(n=>n.st==='wait').map(n=>[n,Math.min(Math.hypot(n.x-x,n.y-y),Math.hypot(n.x-x,n.y-36-y))]).filter(a=>a[1]<R).sort((a,b)=>a[1]-b[1])[0]?.[0];
@@ -347,13 +347,13 @@ function render(){
   last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 
-const MV=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'];
+const MV=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
 document.addEventListener('keydown',e=>{
   if(!S||S.scr!=='play'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   const k=e.key.length===1?e.key.toLowerCase():e.key;
-  if(S.dlg){const n=S.npcs.find(x=>x.id===S.dlg);if(n&&n.st==='talk'&&/^[1-4]$/.test(k)){e.preventDefault();answer(+k-1)}else if(n&&n.st==='done'&&(k==='Enter'||k==='e'||k===' ')){e.preventDefault();close()}return}
+  if(S.dlg){const n=S.npcs.find(x=>x.id===S.dlg);if(n&&n.st==='talk'&&/^[1-4]$/.test(k)){e.preventDefault();answer(+k-1)}else if(n&&n.st==='done'&&(k==='Enter'||k===' ')){e.preventDefault();close()}return}
   if(MV.includes(k)){keys[k]=true;e.preventDefault()}
-  if(k==='e'||k===' '||k==='Enter'){const p=S.p,n=waiting().filter(n=>n.st==='wait').sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];if(n&&Math.hypot(n.x-p.x,n.y-p.y)<60){e.preventDefault();talk(n)}}
+  if(k===' '){e.preventDefault();const p=S.p,n=waiting().filter(n=>n.st==='wait').sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];if(n&&Math.hypot(n.x-p.x,n.y-p.y)<60){e.preventDefault();talk(n)}}
 });
 document.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});
 addEventListener('blur',()=>keys={});
