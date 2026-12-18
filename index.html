@@ -4,49 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Servicedesk Shift</title>
-<meta name="claude:search" content="Een spel om ICT-supportmedewerkers te testen: je draait een dienst op de servicedesk en lost vijftien tickets op over accounts, hardware, netwerk, Microsoft 365 en security. Elke goede keuze levert punten en een reeksbonus op, elke fout kost een leven. Aan het eind zie je of je geslaagd bent, met een score per onderdeel en een resultaat om te kopiëren. Lijkt op een quiz of assessment met gamification.">
+<meta name="claude:search" content="Een top-down kantoorspel om ICT-supportmedewerkers te testen: je loopt als IT'er door een kantoor terwijl collega's binnenkomen met een probleem. Loop naar ze toe, kies de beste aanpak voordat hun geduld op is, en handel vijftien tickets af over accounts, hardware, netwerk, Microsoft 365 en security. Aan het eind zie je of je geslaagd bent, met een score per onderdeel en een resultaat om te kopiëren. Lijkt op een actiegame of assessment met gamification.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#131353;--deep:#0d0d3d;--brand:#2f64d8;--sky:#50aaff;--acc:#a07dff;--ok:#2fd39a;--bad:#ff5c7a;--paper:#f6f7ff;--txt:#eef0ff;--mut:#aab0e6}
+:root{color-scheme:dark;--ink:#131353;--deep:#0d0d3d;--brand:#2f64d8;--sky:#50aaff;--acc:#a07dff;--ok:#2fd39a;--bad:#ff5c7a;--warn:#ffb347;--paper:#f6f7ff;--txt:#eef0ff;--mut:#aab0e6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep);color:var(--txt);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3,.f{font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
 h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800}
 button,input{font:inherit}
 button{cursor:pointer;border:0;border-radius:12px;min-height:44px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .logo{display:flex;align-items:center;gap:10px;font-family:Manrope;font-weight:800;font-size:19px}
 .logo svg{width:34px;height:34px}
 .hud{display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:var(--ink);border:1px solid #2b2b7a;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mut)}
 .pill b{color:var(--txt);font-family:Manrope}
 .hearts{display:flex;gap:4px;align-items:center}
-.hearts i{width:18px;height:18px;border-radius:50%;background:var(--ok);display:block;box-shadow:0 0 0 3px #2fd39a33}
+.hearts i{width:16px;height:16px;border-radius:50%;background:var(--ok);display:block;box-shadow:0 0 0 3px #2fd39a33}
 .hearts i.off{background:#2b2b7a;box-shadow:none}
-.stage{background:linear-gradient(160deg,#1a1a6b,var(--ink) 60%);border:1px solid #2b2b7a;border-radius:clamp(22px,2.4vw,34px);padding:clamp(18px,3vw,36px);position:relative;overflow:hidden}
-.stage::after{content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(var(--acc),transparent 70%);opacity:.18;pointer-events:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,36px);align-items:start;position:relative;z-index:1}
-.lvl{display:flex;gap:6px;margin-bottom:14px}
-.lvl span{flex:1;height:8px;border-radius:9px;background:#2b2b7a}
-.lvl span.on{background:var(--sky)}.lvl span.done{background:var(--brand)}
-.ticket{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 50px #0007}
-.thead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.thead svg{width:64px;height:64px;flex:none}
+.stage{background:linear-gradient(160deg,#1a1a6b,var(--ink) 60%);border:1px solid #2b2b7a;border-radius:clamp(22px,2.4vw,34px);padding:clamp(14px,2.4vw,30px);position:relative;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,36px);align-items:start}
+canvas{display:block;width:100%;height:auto;border-radius:18px;touch-action:none;background:#e6e9fb}
+.bar2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:0 0 10px}
+.bar2 b{color:var(--txt)}
+.help{font-size:13px;color:var(--mut);margin:10px 0 0}
+.dlg{position:fixed;inset:0;background:#0d0d3dcc;display:grid;place-items:center;padding:16px;z-index:10;overflow-y:auto}
+.dlg[hidden]{display:none}
+.box{width:min(760px,100%);background:var(--ink);border:1px solid #2f2f8a;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 30px 80px #0009}
+.ticket{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px}
+.thead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.thead svg{width:56px;height:56px;flex:none}
 .who{font-family:Manrope;font-weight:800;font-size:18px;line-height:1.2}
 .meta{font-size:13px;color:#4a4a8a;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .tag{border-radius:6px;padding:1px 8px;font-weight:700;background:#e3e6ff}
-.tag.hoog{background:#ffe0e6;color:#9c1230}.tag.kritiek{background:#9c1230;color:#fff}
+.tag.hoog{background:#ffe7cc;color:#8a4a00}.tag.kritiek{background:#9c1230;color:#fff}.tag.laag{background:#dff7ec;color:#0d5c3f}
 .msg{font-size:17px;margin:6px 0 0}
-.timer{height:10px;border-radius:9px;background:#2b2b7a;margin:16px 0 6px;overflow:hidden}
-.timer i{display:block;height:100%;background:var(--sky);border-radius:9px;transition:width .1s linear}
-.timer i.low{background:var(--bad)}
-.tl{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.pat{height:10px;border-radius:9px;background:#2b2b7a;margin:14px 0 4px;overflow:hidden}
+.pat i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.tl{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:12px}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--ink);color:var(--txt);border:2px solid #2f2f8a;padding:12px 14px;transition:border-color .2s,transform .2s cubic-bezier(.19,1,.22,1)}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--deep);color:var(--txt);border:2px solid #2f2f8a;padding:12px 14px;transition:border-color .2s,transform .2s cubic-bezier(.19,1,.22,1)}
 .opt:hover:not(:disabled){border-color:var(--sky);transform:translateX(3px)}
 .opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:#2b2b7a;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:14px}
 .opt.good{border-color:var(--ok);background:#0f3b3a}.opt.good .k{background:var(--ok);color:var(--deep)}
@@ -57,18 +59,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-of
 .fb h3{margin:0 0 4px;font-size:18px}
 .fb p{margin:0}
 .go{background:linear-gradient(90deg,#50AAFF,#3B3CC6 55%,#A07DFF);color:#fff;font-family:Manrope;font-weight:800;padding:12px 22px;font-size:16px}
-.ghost{background:transparent;color:var(--txt);border:2px solid #2f2f8a;padding:10px 18px;font-weight:700}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.pop{position:absolute;right:24px;top:18px;font-family:Manrope;font-weight:800;color:var(--ok);font-size:22px;animation:up 1s cubic-bezier(.19,1,.22,1) forwards;z-index:3;pointer-events:none}
-@keyframes up{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-30px)}}
 .lead{color:var(--mut);font-size:17px;max-width:60ch}
 .rules{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
 .rules li{display:flex;gap:12px;align-items:flex-start}
 .rules b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;font-family:Manrope}
 label{display:block;font-weight:700;margin:18px 0 6px}
 input{width:100%;max-width:380px;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid #2f2f8a;background:var(--deep);color:var(--txt)}
-.scene svg{width:100%;height:auto;display:block}
-.big{font-family:Manrope;font-weight:800;font-size:clamp(40px,8vw,72px);line-height:1}
 .verdict{display:inline-block;border-radius:12px;padding:6px 14px;font-family:Manrope;font-weight:800;font-size:18px;margin-bottom:12px}
 .verdict.ok{background:var(--ok);color:var(--deep)}.verdict.no{background:var(--bad);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin:16px 0}
@@ -80,9 +77,10 @@ input{width:100%;max-width:380px;font-size:16px;padding:12px 14px;border-radius:
 .bar div{height:12px;border-radius:9px;background:#2b2b7a;overflow:hidden}
 .bar div i{display:block;height:100%;background:var(--sky)}
 .bar div i.low{background:var(--bad)}
-textarea{width:100%;min-height:200px;border-radius:12px;background:var(--deep);color:var(--txt);border:2px solid #2f2f8a;padding:12px;font:14px/1.5 ui-monospace,monospace}
+textarea{width:100%;min-height:220px;border-radius:12px;background:var(--deep);color:var(--txt);border:2px solid #2f2f8a;padding:12px;font:14px/1.5 ui-monospace,monospace}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .foot{font-size:13px;color:var(--mut);margin-top:16px}
+.scene canvas{border-radius:18px}
 @media(max-width:600px){.bar{grid-template-columns:7em 1fr 2.6em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -96,19 +94,18 @@ textarea{width:100%;min-height:200px;border-radius:12px;background:var(--deep);c
   <main id="app" class="stage" aria-live="polite"></main>
   <p class="foot">Een assessment in spelvorm voor ICT-support. Duur: ongeveer 10 minuten.</p>
 </div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-label="Ticket"><div class="box" id="box"></div></div>
 <script>
 {
-const T=45, PER=5, LIVES=5;
+const PER=5, LIVES=5, W=960, H=600;
 const Q=[
-// Level 1: eerste lijn
 {l:1,c:'Accounts',who:'Sanne · Marketing',p:'Normaal',t:'Ik ben mijn wachtwoord vergeten en nu zit mijn account op slot. Kun je het snel resetten?',o:['Eerst haar identiteit controleren volgens de procedure, dan het account ontgrendelen en een tijdelijk wachtwoord geven dat ze bij inloggen moet wijzigen','Direct resetten en het nieuwe wachtwoord naar haar privémail sturen, dat gaat het snelst','Vragen wat haar oude wachtwoord was, zodat je kunt zien hoe dicht ze erbij zat','Zeggen dat het account vanzelf na 24 uur ontgrendelt'],u:'Bij een wachtwoordreset is identiteitscontrole de belangrijkste stap: anders reset je zo het account van een aanvaller. Een tijdelijk wachtwoord dat bij de eerste keer inloggen gewijzigd moet worden, is de standaard.'},
 {l:1,c:'Hardware',who:'Kees · Logistiek',p:'Normaal',t:'De printer bij het magazijn zegt "offline". Gisteren deed hij het nog.',o:['Controleren of de printer aan staat, kabel of wifi verbonden is en de afdrukwachtrij leegmaken; daarna printer en wachtrij herstarten','Op alle pc\'s van het magazijn de printerdriver opnieuw installeren','Een nieuwe printer bestellen','Windows op de pc van Kees opnieuw installeren'],u:'Begin altijd bij de eenvoudigste oorzaken: stroom, verbinding en een vastgelopen wachtrij. Zwaardere ingrepen komen pas als die zijn uitgesloten.'},
 {l:1,c:'Hardware',who:'Fatima · HR',p:'Normaal',t:'Mijn laptop is sinds vanochtend ontzettend traag. Alles hapert.',o:['Taakbeheer openen en kijken welk proces de processor, het geheugen of de schijf vol belast','Meteen extra werkgeheugen bestellen','De virusscanner uitzetten zodat de laptop sneller wordt','De laptop terugzetten naar fabrieksinstellingen'],u:'Eerst meten, dan handelen. Taakbeheer laat zien wat de laptop vertraagt, bijvoorbeeld een vastgelopen update of synchronisatie. De virusscanner uitzetten is nooit een oplossing.'},
 {l:1,c:'Software & M365',who:'Joost · Sales',p:'Normaal',t:'Ik krijg geen nieuwe mail meer in Outlook, maar mijn collega\'s wel.',o:['Kijken of Outlook op "Offline werken" staat of geen verbinding heeft, en in Outlook op het web controleren of de mail wel binnenkomt','De mailbox verwijderen en opnieuw aanmaken','De mailserver herstarten','Joost vragen voortaan alleen zijn telefoon te gebruiken'],u:'Collega\'s hebben geen last, dus het zit bij deze ene gebruiker. Outlook op het web laat snel zien of het probleem in de mailbox of in het programma op de laptop zit.'},
-{l:1,c:'Hardware',who:'Lisa · Finance',p:'Normaal',t:'Mijn tweede scherm blijft zwart, de laptop zelf doet het gewoon.',o:['Kabels en voeding van het scherm nalopen, de juiste ingang (HDMI/DisplayPort) op het scherm kiezen en met Windows-toets + P de weergave controleren','Het scherm direct afschrijven en een nieuwe bestellen','De grafische driver verwijderen','De laptop opnieuw installeren'],u:'Een zwart extern scherm is meestal een kabel, verkeerde ingang of weergave-instelling. Windows + P wisselt tussen dupliceren, uitbreiden en alleen het laptopscherm.'},
+{l:1,c:'Hardware',who:'Lisa · Finance',p:'Laag',t:'Mijn tweede scherm blijft zwart, de laptop zelf doet het gewoon.',o:['Kabels en voeding van het scherm nalopen, de juiste ingang (HDMI/DisplayPort) op het scherm kiezen en met Windows-toets + P de weergave controleren','Het scherm direct afschrijven en een nieuwe bestellen','De grafische driver verwijderen','De laptop opnieuw installeren'],u:'Een zwart extern scherm is meestal een kabel, verkeerde ingang of weergave-instelling. Windows + P wisselt tussen dupliceren, uitbreiden en alleen het laptopscherm.'},
 {l:1,c:'Proces',who:'Tom · Design',p:'Laag',t:'Kun je me even adminrechten geven? Ik wil Spotify installeren.',o:['Vriendelijk uitleggen dat dat niet kan en hem wijzen op het softwarecentrum of de aanvraagprocedure','Tijdelijk adminrechten geven en ze morgen weer weghalen','Je eigen adminaccount gebruiken om het snel te installeren','Hem het wachtwoord van het lokale adminaccount geven'],u:'Gebruikers krijgen alleen de rechten die ze nodig hebben (least privilege). Software loopt via het softwarecentrum of een aanvraag, zodat IT weet wat er op apparaten staat.'},
 {l:1,c:'Netwerk',who:'Ahmed · Klantenservice',p:'Hoog',t:'Internet doet het niet! Ik kan niets openen.',o:['Vragen of collega\'s in de buurt hetzelfde hebben, om te bepalen of het één gebruiker of een groter probleem is','Meteen de router van het kantoor herstarten','Direct een storing melden bij de internetprovider','Zijn laptop omruilen voor een nieuwe'],u:'Eerst de omvang bepalen. Heeft één persoon het, dan zoek je bij die laptop. Hebben meer mensen het, dan is het een storing en verandert je aanpak (en prioriteit).'},
-// Level 2: tweede lijn
 {l:2,c:'Netwerk',who:'Bram · Inkoop',p:'Normaal',t:'Ik heb wifi maar geen internet. Ik heb ipconfig gedaan, mijn IP-adres is 169.254.12.7.',o:['Hij heeft geen adres van de DHCP-server gekregen; de verbinding en DHCP controleren en het adres vernieuwen (ipconfig /renew)','Zijn DNS-server staat verkeerd ingesteld','Dat is een normaal intern adres, het probleem zit bij de website','Zijn netwerkkaart is kapot en moet vervangen worden'],u:'Een adres dat met 169.254 begint (APIPA) geeft Windows zichzelf als er geen DHCP-server antwoordt. Het probleem zit dus vóór DNS: bij de verbinding of DHCP.'},
 {l:2,c:'Netwerk',who:'Eva · Development',p:'Normaal',t:'Ik kan de interne server bereiken via het IP-adres, maar niet via intranet.bedrijf.local.',o:['Naamomzetting: DNS controleren, bijvoorbeeld met nslookup','De firewall blokkeert het IP-adres','De netwerkkabel is los','DHCP geeft het verkeerde IP-adres uit'],u:'Werkt het IP-adres wel en de naam niet, dan is de verbinding in orde en zit het in het omzetten van de naam naar een adres: DNS. Met nslookup test je dat.'},
 {l:2,c:'Software & M365',who:'Mila · Projecten',p:'Hoog',t:'Ik heb per ongeluk het projectplan in SharePoint overschreven met een oude versie. Is het weg?',o:['Via de versiegeschiedenis van het bestand in SharePoint de juiste versie terugzetten','Een back-up van vorige week terugzetten van de hele site','Zeggen dat overschreven bestanden niet terug te halen zijn','De prullenbak van haar laptop doorzoeken'],u:'SharePoint en OneDrive bewaren versies van elk bestand. Via Versiegeschiedenis zet je een eerdere versie terug zonder dat collega\'s hun werk kwijtraken.'},
@@ -116,11 +113,10 @@ const Q=[
 {l:2,c:'Netwerk',who:'Systeembeheer',p:'Normaal',t:'Een gebruiker kan via Extern bureaublad (RDP) niet bij zijn werkplek. Welke poort moet open staan?',o:['3389','22','443','25'],u:'RDP gebruikt standaard TCP-poort 3389. Poort 22 is SSH, 443 is HTTPS en 25 is SMTP (mail).'},
 {l:2,c:'Software & M365',who:'Noor · Sales',p:'Normaal',t:'In Teams valt mijn geluid steeds weg, maar alleen als ik thuis werk.',o:['Haar thuisverbinding testen: bekabeld tegenover wifi, een snelheidstest, en kijken of VPN of andere apparaten de lijn belasten','Teams verwijderen en de webversie verplichten','Een nieuwe headset opsturen','Een ticket bij Microsoft aanmaken'],u:'Het probleem doet zich alleen thuis voor, dus de laptop en Teams zijn waarschijnlijk in orde. Kijk naar wat thuis anders is: de verbinding.'},
 {l:2,c:'Accounts',who:'Peter · Directie',p:'Hoog',t:'Na een update vraagt mijn laptop om een BitLocker-herstelsleutel. Ik heb zo een presentatie.',o:['Zijn identiteit controleren, de herstelsleutel opzoeken in Entra ID of Active Directory en het sleutel-ID op het scherm vergelijken','De sleutel voorlezen zonder te controleren wie er belt, hij heeft haast','Zeggen dat de laptop opnieuw geïnstalleerd moet worden','Hem adviseren BitLocker voortaan uit te zetten'],u:'Een herstelsleutel geeft toegang tot alle data op de schijf, dus eerst controleren wie je spreekt, ook bij de directie. Het sleutel-ID op het scherm vertelt welke sleutel je nodig hebt.'},
-// Level 3: security en escalatie
-{l:3,c:'Security',who:'Daan · Verkoop binnendienst',p:'Kritiek',t:'Ik klikte op een link in een mail van "Microsoft" en heb mijn wachtwoord ingevuld. Daarna gebeurde er niets.',o:['Direct zijn wachtwoord resetten, alle actieve sessies intrekken, MFA en mailregels controleren en het melden bij security','Zeggen dat er niets aan de hand is omdat er niets gebeurde','Hem vragen de mail te verwijderen en verder te werken','Wachten tot er verdachte activiteit zichtbaar is'],u:'Dit is phishing: de aanvaller heeft zijn wachtwoord. Snel resetten en sessies intrekken sluit de deur. Aanvallers maken vaak doorstuurregels aan in de mailbox, dus die controleer je ook.'},
+{l:3,c:'Security',who:'Daan · Binnendienst',p:'Kritiek',t:'Ik klikte op een link in een mail van "Microsoft" en heb mijn wachtwoord ingevuld. Daarna gebeurde er niets.',o:['Direct zijn wachtwoord resetten, alle actieve sessies intrekken, MFA en mailregels controleren en het melden bij security','Zeggen dat er niets aan de hand is omdat er niets gebeurde','Hem vragen de mail te verwijderen en verder te werken','Wachten tot er verdachte activiteit zichtbaar is'],u:'Dit is phishing: de aanvaller heeft zijn wachtwoord. Snel resetten en sessies intrekken sluit de deur. Aanvallers maken vaak doorstuurregels aan in de mailbox, dus die controleer je ook.'},
 {l:3,c:'Security',who:'Ingrid · Administratie',p:'Kritiek',t:'Al mijn bestanden heten ineens .locked en er staat een bericht dat ik moet betalen.',o:['De pc direct van het netwerk halen (kabel eruit, wifi uit) maar niet uitzetten, en meteen escaleren als securityincident','De pc meteen uitzetten en opnieuw opstarten','Het losgeld laten betalen, dan krijgt ze haar bestanden terug','De bestanden terugzetten van OneDrive en verder werken'],u:'Ransomware verspreidt zich via het netwerk, dus isoleren heeft voorrang. Niet uitzetten: het geheugen kan sporen bevatten die het onderzoek nodig heeft. Dit escaleer je direct.'},
 {l:3,c:'Security',who:'Rob · Buitendienst',p:'Hoog',t:'Er belde net iemand "van de IT-leverancier". Ik moet hem de code noemen die ik net op mijn telefoon kreeg. Mag dat?',o:['Nee, nooit een code delen; het gesprek beëindigen, het melden bij security en zijn account controleren','Ja, als de beller zijn naam en bedrijf noemt','Ja, maar alleen de eerste drie cijfers','Hem doorverbinden met de beller zodat jij het kunt overnemen'],u:'Dat is social engineering. Een MFA-code vraagt IT nooit op. Dat hij een code kreeg, betekent dat iemand met zijn wachtwoord probeert in te loggen: ook het wachtwoord moet dus worden gewijzigd.'},
-{l:3,c:'Proces',who:'Drie tickets tegelijk',p:'Kritiek',t:'Om 9:02 komen binnen: de directeur kan niet printen, het kassasysteem in alle winkels ligt plat, en een stagiair wil een nieuwe muis. Wat pak je eerst op?',o:['Het kassasysteem: het raakt alle winkels en de omzet, dus de grootste impact','De directeur, omdat hij de hoogste functie heeft','De muis, dat is het snelst opgelost','Op volgorde van binnenkomst'],u:'Prioriteit bepaal je met impact en urgentie, niet met functie of snelheid. Een storing in alle winkels raakt de meeste mensen en de omzet.'},
+{l:3,c:'Proces',who:'Teamleider Servicedesk',p:'Kritiek',t:'Om 9:02 komen binnen: de directeur kan niet printen, het kassasysteem in alle winkels ligt plat, en een stagiair wil een nieuwe muis. Wat pak je eerst op?',o:['Het kassasysteem: het raakt alle winkels en de omzet, dus de grootste impact','De directeur, omdat hij de hoogste functie heeft','De muis, dat is het snelst opgelost','Op volgorde van binnenkomst'],u:'Prioriteit bepaal je met impact en urgentie, niet met functie of snelheid. Een storing in alle winkels raakt de meeste mensen en de omzet.'},
 {l:3,c:'Klantcontact',who:'Wendy · Marketing',p:'Hoog',t:'Dit is de derde keer dat ik bel! Het werkt nog steeds niet en niemand helpt me!',o:['Begrip tonen, samenvatten wat er al gedaan is, eerlijk uitleggen wat de volgende stap is en wanneer ze iets hoort, en het ticket volledig overdragen als het naar de tweede lijn moet','Zeggen dat zij het probleem waarschijnlijk zelf veroorzaakt','Haar beloven dat het binnen een uur opgelost is, ook als je dat niet weet','Het ticket sluiten en haar vragen een nieuw ticket aan te maken'],u:'Een boze gebruiker wil gehoord worden en duidelijkheid krijgen. Beloof alleen wat je kunt waarmaken, en draag een ticket over met alle stappen die al zijn gedaan, zodat ze niet opnieuw hoeft te beginnen.'},
 {l:3,c:'Security',who:'Jasper · Accountmanagement',p:'Kritiek',t:'Mijn laptop is gestolen in de trein. Er staan klantgegevens op.',o:['De laptop op afstand vergrendelen of wissen via apparaatbeheer, zijn sessies intrekken en het direct melden bij de privacyfunctionaris vanwege een mogelijk datalek','Een nieuwe laptop klaarzetten, verder is er niets nodig','Afwachten of de laptop gevonden wordt','Alleen aangifte laten doen bij de politie'],u:'Bij een mogelijk datalek telt de tijd: een melding bij de Autoriteit Persoonsgegevens moet binnen 72 uur. De privacyfunctionaris beslist daarover, jij zorgt dat het snel bij hem ligt.'},
 {l:3,c:'Security',who:'Receptie',p:'Normaal',t:'Iemand vond een USB-stick op de parkeerplaats met "Salarissen 2027" erop. Zal ik even kijken van wie hij is?',o:['Nee, niet in een computer steken; de stick inleveren bij IT of security','Ja, maar alleen op een oude pc','Ja, de virusscanner vangt het wel af','Gewoon weggooien en niets melden'],u:'Een "gevonden" USB-stick met een verleidelijke naam is een klassieke aanvalsmethode. Niet insteken, wel melden: misschien is het een gerichte poging.'},
@@ -128,62 +124,180 @@ const Q=[
 ];
 const LV=['Eerste lijn','Tweede lijn','Security & escalatie'];
 const CATS=[...new Set(Q.map(q=>q.c))];
-const AV=[['#f2c7a5','#3a2418'],['#8d5a3b','#1b1b1b'],['#e8b892','#c9822f'],['#c58c64','#4a2c1d'],['#f6d3b5','#8f6a3d'],['#6e4630','#111']];
+const PAT={Laag:80,Normaal:65,Hoog:52,Kritiek:45};
+const PCOL={Laag:'#2fd39a',Normaal:'#50aaff',Hoog:'#ffb347',Kritiek:'#ff5c7a'};
+const GAP=[13,11,9];
+const SKIN=['#f2c7a5','#8d5a3b','#e8b892','#c58c64','#f6d3b5','#6e4630'];
+const HAIR=['#3a2418','#1b1b1b','#c9822f','#4a2c1d','#8f6a3d','#111','#b8b8c8'];
+const SHIRT=['#ff7a59','#2fd39a','#ffb347','#e05fa0','#5b6cff','#14b8a6','#f25c54','#9b7bff'];
+// Kantoor: twee rijen werkplekken per blok, gangpaden op y 205 en 400 en in het midden
+const OBS=[{x:70,y:50,w:320,h:110,k:'desk'},{x:570,y:50,w:320,h:110,k:'server'},{x:70,y:250,w:320,h:100,k:'desk'},{x:570,y:250,w:320,h:100,k:'desk'},{x:70,y:450,w:320,h:100,k:'pantry'},{x:570,y:450,w:320,h:100,k:'print'}];
+const SPOTS=[130,230,330,630,730,830].flatMap(x=>[[x,205],[x,400]]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const app=document.getElementById('app'),hud=document.getElementById('hud');
-let S,tick=null,left=T;
+const app=document.getElementById('app'),hud=document.getElementById('hud'),dlg=document.getElementById('dlg'),box=document.getElementById('box');
+let S,cv,ctx,scale=1,raf=0,last=0,keys={},endT=0;
 
-function fresh(){return{scr:'start',name:'',ids:[],ord:[],i:0,score:0,streak:0,best:0,lives:LIVES,ans:[],t0:0,t1:0,tabs:0,pick:-1}}
-function snap(){return JSON.parse(JSON.stringify(S))}
+function fresh(){return{scr:'start',name:'',ids:[],next:0,score:0,streak:0,best:0,lives:LIVES,ans:[],t0:0,t1:0,tabs:0,npcs:[],fl:[],p:{x:480,y:300,d:-Math.PI/2,ph:0,path:[],tg:null},spawnAt:0,dlg:null,uid:0}}
 
-function avatar(n){const[a,h]=AV[n%AV.length];return`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#dfe3ff"/><path d="M12 64c2-14 10-20 20-20s18 6 20 20z" fill="${n%2?'#2f64d8':'#a07dff'}"/><circle cx="32" cy="28" r="13" fill="${a}"/><path d="M19 27c0-10 6-15 13-15s13 5 13 15c-3-5-8-7-13-7s-10 2-13 7z" fill="${h}"/><circle cx="27" cy="29" r="1.8" fill="#131353"/><circle cx="37" cy="29" r="1.8" fill="#131353"/><path d="M27 35q5 ${n%3?3:-2} 10 0" stroke="#131353" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+function avatar(n){const s=n.look;return`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#dfe3ff"/><path d="M12 64c2-14 10-20 20-20s18 6 20 20z" fill="${SHIRT[s[2]]}"/><circle cx="32" cy="28" r="13" fill="${SKIN[s[0]]}"/><path d="M19 27c0-10 6-15 13-15s13 5 13 15c-3-5-8-7-13-7s-10 2-13 7z" fill="${HAIR[s[1]]}"/><circle cx="27" cy="29" r="1.8" fill="#131353"/><circle cx="37" cy="29" r="1.8" fill="#131353"/><path d="M27 36q5 -3 10 0" stroke="#131353" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
 
 function drawHud(){
-  if(S.scr==='start'){hud.innerHTML='';return}
+  if(S.scr!=='play'){hud.innerHTML='';return}
   const h=Array.from({length:LIVES},(_,k)=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
-  hud.innerHTML=`<span class="pill">Score <b>${S.score}</b></span><span class="pill">Reeks <b>${S.streak}×</b></span><span class="pill hearts" title="Klanttevredenheid: je mag 4 fouten maken" aria-label="${S.lives} van ${LIVES} levens">${h}</span>`;
+  hud.innerHTML=`<span class="pill">Score <b>${S.score}</b></span><span class="pill">Reeks <b>${S.streak}×</b></span><span class="pill hearts" title="Je mag 4 fouten maken" aria-label="${S.lives} van ${LIVES} levens">${h}</span>`;
 }
 
 function start(){
   const n=document.getElementById('nm').value.trim();
   if(!n){document.getElementById('nm').focus();return}
   let tries=1;try{tries=+(localStorage.getItem('sds-pogingen')||0)+1;localStorage.setItem('sds-pogingen',tries)}catch(e){}
-  S=fresh();S.name=n;S.tries=tries;S.t0=Date.now();S.scr='q';
+  S=fresh();S.name=n;S.tries=tries;S.t0=Date.now();S.scr='play';S.spawnAt=Date.now()+1200;
   S.ids=[1,2,3].flatMap(l=>shuf(Q.map((q,k)=>q.l===l?k:-1).filter(k=>k>=0)).slice(0,PER));
-  next(true);
+  render();
 }
 
-function next(first){
-  if(!first)S.i++;
-  if(S.i>=S.ids.length||S.lives<=0){return end()}
-  S.ord=shuf([0,1,2,3]);S.pick=-1;S.scr='q';left=T;render();runTimer();
+// ---------- wereld ----------
+function hit(x,y,r){if(x<30+r||x>W-30-r||y<30+r||y>H-30-r)return true;return OBS.some(o=>x+r>o.x&&x-r<o.x+o.w&&y+r>o.y&&y-r<o.y+o.h)}
+function route(a,b){return Math.abs(a.y-b.y)>40?[{x:480,y:a.y},{x:480,y:b.y},{x:b.x,y:b.y}]:[{x:b.x,y:b.y}]}
+function freeSpot(){const used=S.npcs.filter(n=>n.st!=='out').map(n=>n.sx+','+n.sy);const f=SPOTS.filter(s=>!used.includes(s+''));return f[Math.floor(Math.random()*f.length)]}
+function spawn(){
+  const sp=freeSpot();if(!sp)return;const k=S.ids[S.next],q=Q[k];
+  S.npcs.push({id:++S.uid,k,n:S.next,x:480,y:H-22,d:-Math.PI/2,ph:0,st:'in',sx:sp[0],sy:sp[1],path:[{x:480,y:sp[1]},{x:sp[0],y:sp[1]}],look:[k%SKIN.length,(k*3)%HAIR.length,(k*5)%SHIRT.length],dl:0,pat:PAT[q.p],mood:''});
+  S.next++;S.spawnAt=Date.now()+GAP[q.l-1]*1000;
+}
+function waiting(){return S.npcs.filter(n=>n.st==='wait'||n.st==='talk')}
+function walk(o,sp,dt){const t=o.path[0];if(!t)return true;const dx=t.x-o.x,dy=t.y-o.y,dd=Math.hypot(dx,dy),st=sp*dt;o.d=Math.atan2(dy,dx);o.ph+=dt*10;if(dd<=st){o.x=t.x;o.y=t.y;o.path.shift();return!o.path.length}o.x+=dx/dd*st;o.y+=dy/dd*st;return false}
+function float(x,y,t,c){S.fl.push({x,y,t,c,a:1})}
+
+function resolve(n,ok,to){
+  const q=Q[n.k];let pts=0;
+  if(ok){S.streak++;S.best=Math.max(S.best,S.streak);const m=S.streak>=5?2:S.streak>=3?1.5:1;pts=Math.round((100+50*Math.max(0,(n.dl-Date.now())/1000)/n.pat)*m);S.score+=pts;float(n.x,n.y-40,'+'+pts,'#0f8f62')}
+  else{S.streak=0;S.lives--;float(n.x,n.y-40,to?'Te lang gewacht':'Fout',to?'#b06a00':'#c8223f')}
+  S.ans.push({c:q.c,ok,to,s:Math.round(n.pat-Math.max(0,(n.dl-Date.now())/1000))});
+  n.mood=ok?'ok':'no';n.pts=pts;drawHud();return pts;
+}
+function leave(n){n.st='out';n.path=[{x:480,y:n.y},{x:480,y:H-10}]}
+
+function update(dt){
+  const now=Date.now(),p=S.p;
+  if(S.next<S.ids.length&&now>=S.spawnAt&&waiting().length+S.npcs.filter(n=>n.st==='in').length<3)spawn();
+  if(S.next<S.ids.length&&!S.npcs.some(n=>n.st!=='out'))S.spawnAt=Math.min(S.spawnAt,now+1500);
+  if(!S.dlg){
+    let vx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),vy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
+    if(vx||vy){p.path=[];p.tg=null;const l=Math.hypot(vx,vy),sp=240*dt;p.d=Math.atan2(vy,vx);p.ph+=dt*12;
+      const nx=p.x+vx/l*sp,ny=p.y+vy/l*sp;if(!hit(nx,p.y,12))p.x=nx;if(!hit(p.x,ny,12))p.y=ny}
+    else if(p.path.length){const t=p.path[0],dx=t.x-p.x,dy=t.y-p.y,dd=Math.hypot(dx,dy),sp=240*dt;p.d=Math.atan2(dy,dx);p.ph+=dt*12;
+      if(dd<=sp){p.path.shift();if(!hit(t.x,t.y,12)){p.x=t.x;p.y=t.y}}else{const nx=p.x+dx/dd*sp,ny=p.y+dy/dd*sp;let m=0;if(!hit(nx,p.y,12)){p.x=nx;m=1}if(!hit(p.x,ny,12)){p.y=ny;m=1}if(!m)p.path=[]}}
+    const tg=p.tg&&S.npcs.find(n=>n.id===p.tg);
+    if(tg&&tg.st==='wait'&&Math.hypot(tg.x-p.x,tg.y-p.y)<50)talk(tg);
+  }
+  for(const n of S.npcs){
+    if(n.st==='in'){if(walk(n,120,dt)){n.st='wait';n.dl=now+n.pat*1000;n.d=Math.PI/2}}
+    else if(n.st==='out'){if(walk(n,150,dt))n.gone=1}
+    else if((n.st==='wait'||n.st==='talk')&&now>=n.dl){
+      if(n.st==='talk'){answer(-1)}else{resolve(n,false,true);leave(n)}
+    }
+  }
+  S.npcs=S.npcs.filter(n=>!n.gone);
+  for(const f of S.fl){f.y-=30*dt;f.a-=dt*.7}S.fl=S.fl.filter(f=>f.a>0);
+  if(S.dlg){const n=S.npcs.find(x=>x.id===S.dlg),b=document.getElementById('pb'),t=document.getElementById('pt');
+    if(n&&b&&n.st==='talk'){const left=Math.max(0,(n.dl-now)/1000),fr=left/n.pat;b.style.width=fr*100+'%';b.style.background=fr<.25?'#ff5c7a':fr<.5?'#ffb347':'#2fd39a';t.textContent=Math.ceil(left)+' s'}}
+  if(S.lives<=0&&!S.dlg)return end();
+  if(S.ans.length>=S.ids.length&&!S.dlg){if(!endT)endT=now+1200;else if(now>=endT)return end()}
 }
 
-function runTimer(){
-  clearInterval(tick);const st=Date.now(),from=left;
-  tick=setInterval(()=>{left=Math.max(0,from-(Date.now()-st)/1000);const b=document.getElementById('tb'),n=document.getElementById('tn');
-    if(b){b.style.width=(left/T*100)+'%';b.classList.toggle('low',left<10)}if(n)n.textContent=Math.ceil(left)+' s';
-    if(left<=0)answer(-1)},100);
+// ---------- tekenen ----------
+function rr(x,y,w,h,r,f){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=f;ctx.fill()}
+function deskRow(x,y,flip,c=3){for(let i=0;i<c;i++){const dx=x+12+i*102;rr(dx,y,90,38,6,'#ffffff');ctx.strokeStyle='#c9cff5';ctx.lineWidth=2;ctx.stroke();
+  const my=flip?y+4:y+26;rr(dx+14,my,26,8,2,'#131353');rr(dx+50,my,26,8,2,'#131353');rr(dx+16,my+1,22,5,1,'#50aaff');rr(dx+52,my+1,22,5,1,'#50aaff');
+  ctx.beginPath();ctx.arc(dx+45,flip?y+46:y-8,9,0,7);ctx.fillStyle='#3b3cc6';ctx.fill()}}
+function world(t){
+  ctx.fillStyle='#e6e9fb';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#d6dbf6';ctx.lineWidth=1;for(let x=30;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=30;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  ctx.fillStyle='#d9def8';ctx.fillRect(440,30,80,H-30);
+  ctx.fillStyle='#131353';ctx.fillRect(0,0,W,30);ctx.fillRect(0,0,30,H);ctx.fillRect(W-30,0,30,H);ctx.fillRect(0,H-30,440,30);ctx.fillRect(520,H-30,440,30);
+  rr(444,H-30,72,30,4,'#50aaff');ctx.fillStyle='#fff';ctx.font='800 12px Manrope,sans-serif';ctx.textAlign='center';ctx.fillText('INGANG',480,H-11);
+  for(const o of OBS){
+    if(o.k==='desk'){deskRow(o.x,o.y+4,false);deskRow(o.x,o.y+o.h-42,true)}
+    else if(o.k==='server'){rr(o.x,o.y,o.w,o.h,10,'#1c1c66');for(let i=0;i<5;i++){const sx=o.x+14+i*61;rr(sx,o.y+12,50,o.h-24,6,'#0d0d3d');for(let j=0;j<6;j++){const on=((Math.floor(t/300)+i*3+j*7)%5)>1;ctx.fillStyle=on?(j%3?'#2fd39a':'#50aaff'):'#2b2b7a';ctx.fillRect(sx+8,o.y+20+j*12,6,4);ctx.fillRect(sx+18,o.y+20+j*12,24,3)}}
+      ctx.fillStyle='#aab0e6';ctx.font='700 12px Manrope,sans-serif';ctx.fillText('Serverruimte',o.x+o.w/2,o.y+o.h+16)}
+    else if(o.k==='pantry'){rr(o.x,o.y,o.w,o.h,12,'#f3e9dc');rr(o.x+12,o.y+14,110,70,16,'#a07dff');rr(o.x+20,o.y+22,94,30,10,'#b89cff');rr(o.x+170,o.y+20,50,60,8,'#131353');ctx.beginPath();ctx.arc(o.x+195,o.y+60,8,0,7);ctx.fillStyle='#8d5a3b';ctx.fill();
+      ctx.beginPath();ctx.arc(o.x+280,o.y+50,24,0,7);ctx.fillStyle='#2fa36b';ctx.fill();ctx.beginPath();ctx.arc(o.x+272,o.y+42,12,0,7);ctx.fillStyle='#43c486';ctx.fill();
+      ctx.fillStyle='#7a6a8a';ctx.font='700 12px Manrope,sans-serif';ctx.fillText('Pantry',o.x+195,o.y+96)}
+    else{rr(o.x,o.y,o.w,o.h,12,'#dfe3ff');rr(o.x+20,o.y+20,90,60,10,'#ffffff');ctx.strokeStyle='#c9cff5';ctx.lineWidth=2;ctx.stroke();rr(o.x+30,o.y+28,70,14,4,'#131353');rr(o.x+40,o.y+52,50,18,3,'#f6f7ff');
+      deskRow(o.x+112,o.y+o.h-56,true,2);ctx.fillStyle='#7a80b8';ctx.font='700 12px Manrope,sans-serif';ctx.fillText('Printer',o.x+65,o.y+96)}
+  }
 }
+function person(o,shirt,skin,hair,me){
+  const sw=Math.sin(o.ph)*(o.path&&o.path.length||o.mv?5:0);
+  ctx.save();ctx.translate(o.x,o.y);
+  ctx.beginPath();ctx.ellipse(2,4,16,12,0,0,7);ctx.fillStyle='#13135322';ctx.fill();
+  ctx.rotate(o.d);
+  ctx.fillStyle='#232360';ctx.beginPath();ctx.ellipse(sw,-6,6,4,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(-sw,6,6,4,0,0,7);ctx.fill();
+  ctx.fillStyle=shirt;ctx.beginPath();ctx.ellipse(0,0,9,15,0,0,7);ctx.fill();
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(-sw*.6+3,-15,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(sw*.6+3,15,4,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(1,0,8,0,7);ctx.fillStyle=skin;ctx.fill();
+  ctx.beginPath();ctx.arc(-1,0,8,Math.PI*.5,Math.PI*1.5);ctx.fillStyle=hair;ctx.fill();
+  if(me){ctx.strokeStyle='#131353';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,9,-Math.PI*.5,Math.PI*.5,true);ctx.stroke();ctx.fillStyle='#50aaff';ctx.beginPath();ctx.arc(0,-9,3.5,0,7);ctx.fill();ctx.beginPath();ctx.arc(0,9,3.5,0,7);ctx.fill();ctx.strokeStyle='#50aaff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,9);ctx.quadraticCurveTo(9,10,10,4);ctx.stroke()}
+  ctx.restore();
+}
+function bubble(n,near,now){
+  const q=Q[n.k],x=n.x,y=n.y-36,fr=Math.max(0,(n.dl-now)/1000)/n.pat;
+  ctx.beginPath();ctx.arc(x,y,15,0,7);ctx.fillStyle='#fff';ctx.fill();
+  ctx.beginPath();ctx.arc(x,y,15,-Math.PI/2,-Math.PI/2+fr*Math.PI*2);ctx.strokeStyle=fr<.25?'#ff5c7a':fr<.5?'#ffb347':'#2fd39a';ctx.lineWidth=4;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fillStyle=PCOL[q.p];ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='800 14px Manrope,sans-serif';ctx.textAlign='center';ctx.fillText(n.st==='talk'?'…':'!',x,y+5);
+  if(fr<.25&&n.st==='wait'&&Math.floor(now/250)%2){ctx.beginPath();ctx.arc(x,y,19,0,7);ctx.strokeStyle='#ff5c7a';ctx.lineWidth=2;ctx.stroke()}
+  if(near){const tx='E · helpen';ctx.font='800 12px Manrope,sans-serif';const w=ctx.measureText(tx).width+16;rr(x-w/2,y-42,w,22,8,'#131353');ctx.fillStyle='#fff';ctx.fillText(tx,x,y-27)}
+}
+function draw(){
+  const now=Date.now(),t=performance.now();
+  ctx.setTransform(scale,0,0,scale,0,0);world(t);
+  const p=S.p;p.mv=(p.path.length||['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].some(k=>keys[k]))&&!S.dlg;
+  const near=!S.dlg&&waiting().filter(n=>n.st==='wait').sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
+  const nearOk=near&&Math.hypot(near.x-p.x,near.y-p.y)<60;
+  const all=[...S.npcs.map(n=>({y:n.y,f:()=>person(n,SHIRT[n.look[2]],SKIN[n.look[0]],HAIR[n.look[1]])})),{y:p.y,f:()=>person(p,'#2f64d8','#e8b892','#1b1b1b',1)}].sort((a,b)=>a.y-b.y);
+  all.forEach(a=>a.f());
+  for(const n of S.npcs){if(n.st==='wait'||n.st==='talk')bubble(n,nearOk&&n===near,now);
+    else if(n.st==='out'&&n.mood){ctx.beginPath();ctx.arc(n.x,n.y-30,10,0,7);ctx.fillStyle=n.mood==='ok'?'#2fd39a':'#ff5c7a';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();if(n.mood==='ok'){ctx.moveTo(n.x-5,n.y-30);ctx.lineTo(n.x-1,n.y-26);ctx.lineTo(n.x+5,n.y-34)}else{ctx.moveTo(n.x-4,n.y-34);ctx.lineTo(n.x+4,n.y-26);ctx.moveTo(n.x+4,n.y-34);ctx.lineTo(n.x-4,n.y-26)}ctx.stroke()}}
+  for(const f of S.fl){ctx.globalAlpha=Math.max(0,f.a);ctx.font='800 18px Manrope,sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeText(f.t,f.x,f.y);ctx.fillStyle=f.c;ctx.fillText(f.t,f.x,f.y);ctx.globalAlpha=1}
+  const info=document.getElementById('info');if(info){const r=Q[S.ids[Math.min(S.next,S.ids.length)-1]]?.l||1;info.innerHTML=`<span>Ronde <b>${r}</b>: ${LV[r-1]}</span><span>Afgehandeld <b>${S.ans.length}</b> van ${S.ids.length}</span><span>Wachtend <b>${waiting().length}</b></span>`}
+}
+function drawDemo(){if(!cv)return;const demo=fresh();demo.npcs=[{id:1,k:14,x:330,y:205,d:Math.PI/2,ph:0,st:'wait',dl:Date.now()+9000,pat:45,look:[0,1,3]},{id:2,k:3,x:630,y:400,d:Math.PI/2,ph:0,st:'wait',dl:Date.now()+50000,pat:65,look:[3,4,1]},{id:3,k:5,x:480,y:520,d:-Math.PI/2,ph:0,st:'in',path:[{}],look:[1,0,6]}];demo.p={x:400,y:215,d:0,ph:0,path:[]};const keep=S;S=demo;draw();S=keep}
+function loop(ts){if(S.scr!=='play')return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;update(dt);if(S.scr!=='play')return;draw();raf=requestAnimationFrame(loop)}
+function size(){if(!cv)return;const w=cv.clientWidth,dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=w*H/W*dpr;scale=w*dpr/W}
 
+// ---------- gesprek ----------
+function talk(n){
+  if(S.dlg||n.st!=='wait')return;S.p.tg=null;S.p.path=[];keys={};
+  n.st='talk';n.d=Math.atan2(S.p.y-n.y,S.p.x-n.x);S.p.d=Math.atan2(n.y-S.p.y,n.x-S.p.x);
+  S.dlg=n.id;n.ord=shuf([0,1,2,3]);n.pick=null;showDlg(n);
+}
+function showDlg(n){
+  const q=Q[n.k],fb=n.pick!==null&&n.pick!==undefined,ok=fb&&n.pick>=0&&n.ord[n.pick]===0;
+  box.innerHTML=`<article class="ticket"><div class="thead">${avatar(n)}<div><div class="who">${esc(q.who)}</div><div class="meta"><span class="tag ${q.p.toLowerCase()}">${q.p}</span><span class="tag">${q.c}</span><span>Ticket ${n.n+1} van ${S.ids.length}</span></div></div></div><p class="msg">${q.t}</p></article>
+  ${fb?'':`<div class="pat"><i id="pb"></i></div><div class="tl"><span>Geduld van ${esc(q.who.split(' ·')[0])}</span><span id="pt"></span></div>`}
+  <div class="opts" ${fb?'style="margin-top:14px"':''}>${n.ord.map((o,k)=>{let c='';if(fb){if(o===0)c='good';else if(k===n.pick)c='wrong'}return`<button class="opt ${c}" data-k="${k}" ${fb?'disabled':''}><span class="k">${k+1}</span><span>${q.o[o]}</span></button>`}).join('')}</div>
+  ${fb?`<div class="fb ${ok?'':'no'}"><h3>${ok?'Goed opgelost, +'+n.pts:n.pick<0?'Te lang gewacht':'Niet de beste aanpak'}</h3><p>${q.u}</p></div><div class="row"><button class="go" id="nx">${S.lives<=0?'Bekijk je resultaat':'Terug naar de vloer'}</button>${!ok&&S.lives>0?`<span class="note">Nog ${S.lives} ${S.lives===1?'leven':'levens'} over.</span>`:''}</div>`:''}`;
+  dlg.hidden=false;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  const nx=document.getElementById('nx');if(nx){nx.onclick=close;nx.focus()}else box.querySelector('.opt')?.focus();
+}
 function answer(k){
-  if(S.scr!=='q')return;clearInterval(tick);
-  const q=Q[S.ids[S.i]],ok=k>=0&&S.ord[k]===0;let pts=0;
-  if(ok){S.streak++;S.best=Math.max(S.best,S.streak);const m=S.streak>=5?2:S.streak>=3?1.5:1;pts=Math.round((100+50*left/T)*m);S.score+=pts}
-  else{S.streak=0;S.lives--}
-  S.ans.push({c:q.c,ok,s:Math.round(T-left),to:k<0});S.pick=k;S.pts=pts;S.scr='fb';render();
+  const n=S.npcs.find(x=>x.id===S.dlg);if(!n||n.st!=='talk')return;
+  n.st='done';n.pick=k;resolve(n,k>=0&&n.ord[k]===0,k<0);showDlg(n);
 }
+function close(){const n=S.npcs.find(x=>x.id===S.dlg);if(n)leave(n);S.dlg=null;dlg.hidden=true;box.innerHTML='';cv?.focus()}
 
-function end(){clearInterval(tick);S.t1=Date.now();S.scr='end';render()}
+function end(){cancelAnimationFrame(raf);if(S.dlg){S.dlg=null;dlg.hidden=true}S.t1=Date.now();S.scr='end';render()}
 
 function code(){const s=[S.name,S.ans.filter(a=>a.ok).length,S.score,S.t1,S.tabs,S.tries,'sb-sds'].join('|');let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(7,'0').slice(-7)}
-
 function result(){
-  const good=S.ans.filter(a=>a.ok).length,pass=S.lives>0&&S.ans.length===S.ids.length,mins=Math.round((S.t1-S.t0)/60000),d=new Date(S.t1);
+  const good=S.ans.filter(a=>a.ok).length,pass=S.lives>0&&S.ans.length===S.ids.length,mins=Math.max(1,Math.round((S.t1-S.t0)/60000)),d=new Date(S.t1);
   const per=CATS.map(c=>{const a=S.ans.filter(x=>x.c===c);return{c,g:a.filter(x=>x.ok).length,n:a.length}}).filter(x=>x.n);
   const dt=d.toLocaleDateString('nl-NL')+' '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
-  const txt=['Servicedesk Shift, resultaat','Naam: '+S.name,'Uitslag: '+(pass?'GESLAAGD':'NIET GESLAAGD'),'Goed: '+good+' van '+S.ans.length+(S.ans.length<S.ids.length?' (dienst vroegtijdig beëindigd na 5 fouten)':''),'Score: '+S.score,'Langste reeks: '+S.best,'Per onderdeel: '+per.map(p=>p.c+' '+p.g+'/'+p.n).join(', '),'Tijd overschreden: '+S.ans.filter(a=>a.to).length+'×','Tabblad verlaten: '+S.tabs+'×','Poging op dit apparaat: '+S.tries,'Duur: '+mins+' min','Datum: '+dt,'Controlecode: '+code()].join('\n');
+  const txt=['Servicedesk Shift, resultaat','Naam: '+S.name,'Uitslag: '+(pass?'GESLAAGD':'NIET GESLAAGD'),'Goed: '+good+' van '+S.ans.length+(S.ans.length<S.ids.length?' (dienst vroegtijdig beëindigd na 5 fouten)':''),'Score: '+S.score,'Langste reeks: '+S.best,'Per onderdeel: '+per.map(p=>p.c+' '+p.g+'/'+p.n).join(', '),'Collega\'s te lang laten wachten: '+S.ans.filter(a=>a.to).length+'×','Tabblad verlaten: '+S.tabs+'×','Poging op dit apparaat: '+S.tries,'Duur: '+mins+' min','Datum: '+dt,'Controlecode: '+code()].join('\n');
   return{good,pass,per,txt,mins};
 }
 
@@ -192,24 +306,26 @@ function render(){
   if(S.scr==='start'){
     app.innerHTML=`<div class="grid"><div>
       <h1>Kun jij de servicedesk aan?</h1>
-      <p class="lead">Je draait een dienst op de servicedesk. Er komen 15 tickets binnen, in drie rondes die steeds lastiger worden. Kies bij elk ticket de beste aanpak.</p>
+      <p class="lead">Jij bent de IT'er op de vloer. Collega's lopen binnen met een probleem en wachten op je. Loop naar ze toe en kies de beste aanpak voordat hun geduld op is.</p>
       <ul class="rules">
-        <li><b>1</b><span>Je hebt <strong>45 seconden</strong> per ticket. Hoe sneller je goed antwoordt, hoe meer punten.</span></li>
-        <li><b>2</b><span>Drie goed op rij geeft 1,5× punten, vijf op rij 2×.</span></li>
-        <li><b>3</b><span>Je begint met <strong>5 levens</strong>. Elke fout of verlopen tijd kost er één. Zijn ze op, dan stopt je dienst.</span></li>
-        <li><b>4</b><span>Geslaagd met <strong>11 of meer goed</strong>. Aan het eind kopieer je je resultaat en stuur je het naar je recruiter.</span></li>
+        <li><b>1</b><span>Loop met de <strong>pijltjestoetsen of WASD</strong> en praat met <strong>E</strong>. Op je telefoon tik je op een collega.</span></li>
+        <li><b>2</b><span>De kleur van het uitroepteken is de prioriteit. Rood is kritiek: die collega wacht het kortst. Kies dus slim wie je eerst helpt.</span></li>
+        <li><b>3</b><span>Je hebt <strong>5 levens</strong>. Een fout antwoord of een collega die te lang wacht kost er één.</span></li>
+        <li><b>4</b><span>15 collega's, in drie rondes die steeds drukker worden. Geslaagd met <strong>11 of meer goed</strong>.</span></li>
       </ul>
       <form id="f"><label for="nm">Je naam</label><input id="nm" autocomplete="name" maxlength="60" value="${esc(S.name)}">
-      <div class="row"><button class="go" type="submit">Start je dienst</button><span class="note">Werk zelfstandig en zonder internet erbij. Je kunt antwoorden met toetsen 1 tot 4.</span></div></form>
-    </div><div class="scene">${scene()}</div></div>`;
-    document.getElementById('f').onsubmit=e=>{e.preventDefault();start()};return;
+      <div class="row"><button class="go" type="submit">Start je dienst</button><span class="note">Werk zelfstandig en zonder internet erbij.</span></div></form>
+    </div><div class="scene"><canvas id="cv" width="960" height="600" aria-hidden="true"></canvas></div></div>`;
+    document.getElementById('f').onsubmit=e=>{e.preventDefault();start()};
+    cv=document.getElementById('cv');ctx=cv.getContext('2d');size();
+    drawDemo();return;
   }
   if(S.scr==='end'){
-    const r=result();
+    cv=null;const r=result();
     app.innerHTML=`<div class="grid"><div>
       <span class="verdict ${r.pass?'ok':'no'}">${r.pass?'Geslaagd':'Niet geslaagd'}</span>
       <h2>${r.pass?'Goed gedaan, '+esc(S.name)+'. De servicedesk draait.':'Je dienst zit erop, '+esc(S.name)+'.'}</h2>
-      <p class="lead">${r.pass?'Je hebt genoeg tickets goed opgelost om te slagen.':'Je had 11 tickets goed nodig om te slagen.'} Kopieer je resultaat hieronder en stuur het naar je recruiter.</p>
+      <p class="lead">${r.pass?'Je hebt genoeg collega\'s goed geholpen om te slagen.':'Je had 11 tickets goed nodig om te slagen.'} Kopieer je resultaat hieronder en stuur het naar je recruiter.</p>
       <div class="stats"><div class="stat"><small>Score</small><b>${S.score}</b></div><div class="stat"><small>Goed</small><b>${r.good}/${S.ans.length}</b></div><div class="stat"><small>Langste reeks</small><b>${S.best}</b></div><div class="stat"><small>Duur</small><b>${r.mins} min</b></div></div>
       <h3>Per onderdeel</h3>
       <div class="bars">${r.per.map(p=>`<div class="bar"><span>${p.c}</span><div><i class="${p.g/p.n<.6?'low':''}" style="width:${p.g/p.n*100}%"></i></div><b>${p.g}/${p.n}</b></div>`).join('')}</div>
@@ -223,42 +339,29 @@ function render(){
       try{await navigator.clipboard.writeText(t.value);m.textContent='Gekopieerd.'}catch(e){t.focus();t.select();m.textContent='Selecteer de tekst en kopieer met Ctrl+C of Cmd+C.'}};
     return;
   }
-  const q=Q[S.ids[S.i]],lv=q.l,fb=S.scr==='fb',ok=fb&&S.pick>=0&&S.ord[S.pick]===0;
-  const lvBar=S.ids.map((_,k)=>`<span class="${k<S.i?'done':k===S.i?'on':''}"></span>`).join('');
-  app.innerHTML=`<div class="lvl" aria-label="Ticket ${S.i+1} van ${S.ids.length}">${lvBar}</div>
-  ${fb&&ok?`<div class="pop">+${S.pts}</div>`:''}
-  <div class="grid"><div>
-    <p class="note" style="margin:0 0 8px">Ronde ${lv}: ${LV[lv-1]} · ticket ${S.i+1} van ${S.ids.length}</p>
-    <article class="ticket"><div class="thead">${avatar(S.ids[S.i])}<div><div class="who">${q.who}</div><div class="meta"><span class="tag ${q.p.toLowerCase()}">${q.p}</span><span class="tag">${q.c}</span><span>#${String(4100+S.ids[S.i]*7+S.i)}</span></div></div></div>
-    <p class="msg">${q.t}</p></article>
-    ${fb?'':`<div class="timer"><i id="tb" style="width:${left/T*100}%"></i></div><div class="tl"><span>Tijd</span><span id="tn">${Math.ceil(left)} s</span></div>`}
-  </div><div>
-    <div class="opts">${S.ord.map((o,k)=>{let c='';if(fb){if(o===0)c='good';else if(k===S.pick)c='wrong'}return`<button class="opt ${c}" data-k="${k}" ${fb?'disabled':''}><span class="k">${k+1}</span><span>${q.o[o]}</span></button>`}).join('')}</div>
-    ${fb?`<div class="fb ${ok?'':'no'}"><h3>${ok?'Goed opgelost':S.pick<0?'Tijd is op':'Niet de beste aanpak'}</h3><p>${q.u}</p></div>
-    <div class="row"><button class="go" id="nx">${S.lives<=0||S.i+1>=S.ids.length?'Bekijk je resultaat':'Volgend ticket'}</button>${!ok&&S.lives>0?`<span class="note">Nog ${S.lives} ${S.lives===1?'leven':'levens'} over.</span>`:''}</div>`:''}
-  </div></div>`;
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
-  const nx=document.getElementById('nx');if(nx){nx.onclick=()=>next();nx.focus()}
+  app.innerHTML=`<div class="bar2" id="info"></div><canvas id="cv" width="960" height="600" tabindex="0" aria-label="Kantoorvloer. Loop met de pijltjestoetsen en praat met E."></canvas><p class="help">Pijltjes of WASD om te lopen, E om te helpen. Of klik of tik waar je heen wilt, en op een collega om naar die persoon toe te lopen.</p>`;
+  cv=document.getElementById('cv');ctx=cv.getContext('2d');size();cv.focus();
+  cv.onpointerdown=e=>{if(S.dlg)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+    const R=r.width<600?75:40,n=waiting().filter(n=>n.st==='wait').map(n=>[n,Math.min(Math.hypot(n.x-x,n.y-y),Math.hypot(n.x-x,n.y-36-y))]).filter(a=>a[1]<R).sort((a,b)=>a[1]-b[1])[0]?.[0];
+    if(n){S.p.tg=n.id;S.p.path=route(S.p,{x:n.x,y:n.y})}else{S.p.tg=null;S.p.path=route(S.p,{x,y})}};
+  last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 
-function scene(){
-  return`<svg viewBox="0 0 400 300" role="img" aria-label="Een servicedesk met een scherm vol binnenkomende tickets en een headset"><defs><linearGradient id="g2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#50AAFF"/><stop offset=".55" stop-color="#3B3CC6"/><stop offset="1" stop-color="#A07DFF"/></linearGradient></defs>
-  <rect x="40" y="30" width="320" height="190" rx="18" fill="#0d0d3d" stroke="url(#g2)" stroke-width="4"/>
-  ${[0,1,2,3].map(i=>`<g transform="translate(62 ${52+i*40})"><rect width="276" height="30" rx="8" fill="${i===0?'#2f64d8':'#1c1c66'}"/><circle cx="16" cy="15" r="6" fill="${['#ff5c7a','#a07dff','#50aaff','#2fd39a'][i]}"/><rect x="32" y="10" width="${[150,120,170,95][i]}" height="10" rx="5" fill="#eef0ff" opacity="${i===0?1:.55}"/><rect x="236" y="9" width="28" height="12" rx="6" fill="#eef0ff" opacity=".35"/></g>`).join('')}
-  <rect x="180" y="220" width="40" height="30" fill="#1c1c66"/><rect x="120" y="250" width="160" height="14" rx="7" fill="#1c1c66"/>
-  <g transform="translate(300 200)"><path d="M10 40a40 40 0 0 1 80 0" stroke="#eef0ff" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="0" y="36" width="24" height="40" rx="10" fill="#a07dff"/><rect x="76" y="36" width="24" height="40" rx="10" fill="#a07dff"/><path d="M12 76q0 18 30 18" stroke="#eef0ff" stroke-width="5" fill="none"/><circle cx="46" cy="94" r="6" fill="#50aaff"/></g>
-  <g transform="translate(18 196)"><circle cx="30" cy="30" r="30" fill="#ff5c7a"/><text x="30" y="40" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="28" fill="#fff">15</text></g></svg>`;
-}
-
+const MV=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'];
 document.addEventListener('keydown',e=>{
-  if(!S||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
-  if(S.scr==='q'&&/^[1-4]$/.test(e.key))answer(+e.key-1);
-  else if(S.scr==='fb'&&e.key==='Enter'&&document.activeElement?.id!=='nx'){e.preventDefault();next()}
+  if(!S||S.scr!=='play'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(S.dlg){const n=S.npcs.find(x=>x.id===S.dlg);if(n&&n.st==='talk'&&/^[1-4]$/.test(k)){e.preventDefault();answer(+k-1)}else if(n&&n.st==='done'&&(k==='Enter'||k==='e'||k===' ')){e.preventDefault();close()}return}
+  if(MV.includes(k)){keys[k]=true;e.preventDefault()}
+  if(k==='e'||k===' '||k==='Enter'){const p=S.p,n=waiting().filter(n=>n.st==='wait').sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];if(n&&Math.hypot(n.x-p.x,n.y-p.y)<60){e.preventDefault();talk(n)}}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&(S.scr==='q'||S.scr==='fb'))S.tabs++});
+document.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});
+addEventListener('blur',()=>keys={});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.scr==='play')S.tabs++});
+new ResizeObserver(()=>{size();if(S&&S.scr==='start')drawDemo()}).observe(document.body);
 
-const boot=d=>{S=d&&d.scr?d:fresh();if(S.scr==='q')left=T,render(),runTimer();else render()};
-window.claude?.hot?.snapshot?.(()=>{if(S&&S.scr!=='start'){const s=snap();return s}return{}});
+const boot=d=>{S=d&&d.scr==='end'?d:fresh();if(d&&d.name)S.name=d.name;render()};
+window.claude?.hot?.snapshot?.(()=>S?(S.scr==='end'?JSON.parse(JSON.stringify(S)):{name:S.name}):{});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
